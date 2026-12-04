@@ -1,30 +1,29 @@
-package drivers;
+package com.avishek.drivers;
 
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserContext;
 import java.nio.file.Paths;
 
-// This creates isolated sessions
+// Creates an isolated browser session per thread
 public class BrowserContextManager {
-    private static final ThreadLocal<BrowserContext> context =
-            new ThreadLocal<>();
+    private static final ThreadLocal<BrowserContext> context = new ThreadLocal<>();
 
     public static void initialize() {
         if (context.get() != null) {
             return;
         }
+
         Browser browser = BrowserManager.getBrowser();
         if (browser == null) {
-            throw new IllegalStateException(
-                    "Browser is not initialized"
-            );
+            throw new IllegalStateException("Browser is not initialized");
         }
-        Browser.NewContextOptions options = new Browser.NewContextOptions().setViewportSize(1920, 1080)
+
+        Browser.NewContextOptions options = new Browser.NewContextOptions()
+                .setViewportSize(1920, 1080)
                 .setRecordVideoDir(Paths.get("target/videos"))
                 .setRecordVideoSize(1280, 720);
-        BrowserContext browserContext =
-                BrowserManager.getBrowser().newContext(options);
-        context.set(browserContext);
+
+        context.set(browser.newContext(options));
     }
 
     public static BrowserContext getContext() {
@@ -41,5 +40,4 @@ public class BrowserContextManager {
             context.remove();
         }
     }
-
 }

@@ -1,6 +1,6 @@
 package com.avishek.stepdefinitions;
 
-import Context.TestContext;
+import com.avishek.context.TestContext;
 import com.avishek.config.ConfigManager;
 import com.avishek.pages.LandingPage;
 import com.avishek.pages.LoginPage;
