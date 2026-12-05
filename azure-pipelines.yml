@@ -27,7 +27,7 @@ steps:
     displayName: Install Playwright Chromium
 
   # 4. Execute tests and generate Allure report
-  - script: mvn -B clean verify -Dci=true
+  - script: mvn -B clean verify -Dheadless=true
     displayName: Run tests and generate Allure report
 
   # 5. Diagnose execution artifacts and detect available outputs

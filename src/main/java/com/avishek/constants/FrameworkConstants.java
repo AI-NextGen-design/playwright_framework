@@ -1,4 +1,4 @@
-package Constants;
+package com.avishek.constants;
 
 public final class FrameworkConstants {
 

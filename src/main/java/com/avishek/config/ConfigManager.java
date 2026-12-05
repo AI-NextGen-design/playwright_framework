@@ -1,6 +1,6 @@
 package com.avishek.config;
 
-import Constants.FrameworkConstants;
+import com.avishek.constants.FrameworkConstants;
 
 import java.io.FileInputStream;
 import java.io.IOException;
@@ -69,6 +69,8 @@ public class ConfigManager {
     }
 
     public static boolean isHeadless() {
+        String override = System.getProperty("headless");
+        if (override != null) return Boolean.parseBoolean(override);
         return Boolean.parseBoolean(get("headless"));
     }
 
